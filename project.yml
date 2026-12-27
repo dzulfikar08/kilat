@@ -1,0 +1,67 @@
+name: Kilat
+options:
+  bundleIdPrefix: com.joyodigitama
+  deploymentTarget: { iOS: "18.0" }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: F6Q6UFUK69
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Kilat:
+    type: application
+    platform: iOS
+    sources: [App, Engine, Shared]
+    dependencies: [{ target: KilatWidget }]
+    info:
+      path: build/gen/App-Info.plist
+      properties:
+        CFBundleDisplayName: Kilat
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        # App Store Connect refuses the upload without all four.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        CFBundleURLTypes: [{ CFBundleURLName: com.joyodigitama.kilat, CFBundleURLSchemes: [kilat] }]
+        # iOS 27.3 answers canOpenURL for the first 25 schemes only (seen in its log), and says no to the rest. Same as `detect: true` in Catalog.swift (a test compares them).
+        LSApplicationQueriesSchemes: [whatsapp, instagram, barcelona, youtube, tg, fb, twitter, snssdk1233, spotify, linkedin, googlegmail, comgooglemaps, googlechrome, slack, discord, notion, github, chatgpt, claude, nflx, grab, gojek, tokopedia, shopeeid, traveloka]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joyodigitama.kilat
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  KilatWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: build/gen/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Kilat
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joyodigitama.kilat.widget
+  KilatTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Kilat }]
+    settings:
+      base: { GENERATE_INFOPLIST_FILE: YES }
+  KilatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Kilat }]
+    settings:
+      base: { GENERATE_INFOPLIST_FILE: YES }
+schemes:
+  Kilat:
+    build: { targets: { Kilat: all } }
+    test: { targets: [KilatTests, KilatUITests] }
