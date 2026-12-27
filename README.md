@@ -18,3 +18,7 @@ Choose the iPhone and press Run. Then Settings > Action Button, and pick Kilat u
 - There is no list of installed apps. Kilat knows the ones in `Engine/Catalog.swift`; others are added in the app, by link or by a shortcut.
 - iOS 27.3 answers "is it installed?" for 25 schemes. The other apps show until opening one fails.
 - `app-prefs:` (Settings) and some links of Apple's apps are undocumented, so review them before an App Store release.
+
+## License
+
+[MIT](LICENSE)
